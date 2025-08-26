@@ -1,0 +1,9 @@
+service,count,revenue_per_proc,revenue
+Hygiene,2500,120,300000
+Exam & X-Ray,1600,180,288000
+Restorative,1500,320,480000
+Endo,350,950,332500
+Perio,300,600,180000
+Prostho,220,1200,264000
+Implants,90,2200,198000
+Ortho,60,3500,210000

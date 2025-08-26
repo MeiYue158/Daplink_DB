@@ -1,0 +1,33 @@
+doctor,role,service,count,revenue
+Dr. Smith,Dentist,Hygiene,120,14400
+Dr. Lee,Dentist,Hygiene,80,9600
+Dr. Patel,Dentist,Hygiene,60,7200
+RDH Jones,Hygienist,Hygiene,1800,216000
+RDH Kim,Hygienist,Hygiene,440,52800
+Dr. Smith,Dentist,Exam & X-Ray,500,90000
+Dr. Lee,Dentist,Exam & X-Ray,700,126000
+Dr. Patel,Dentist,Exam & X-Ray,300,54000
+RDH Jones,Hygienist,Exam & X-Ray,60,10800
+RDH Kim,Hygienist,Exam & X-Ray,40,7200
+Dr. Smith,Dentist,Restorative,600,192000
+Dr. Lee,Dentist,Restorative,500,160000
+Dr. Patel,Dentist,Restorative,400,128000
+RDH Jones,Hygienist,Restorative,0,0
+RDH Kim,Hygienist,Restorative,0,0
+Dr. Smith,Dentist,Endo,120,114000
+Dr. Lee,Dentist,Endo,90,85500
+Dr. Patel,Dentist,Endo,80,76000
+Dr. Smith,Dentist,Perio,100,60000
+Dr. Lee,Dentist,Perio,80,48000
+Dr. Patel,Dentist,Perio,60,36000
+RDH Jones,Hygienist,Perio,60,36000
+RDH Kim,Hygienist,Perio,0,0
+Dr. Smith,Dentist,Prostho,90,108000
+Dr. Lee,Dentist,Prostho,70,84000
+Dr. Patel,Dentist,Prostho,60,72000
+Dr. Smith,Dentist,Implants,40,88000
+Dr. Lee,Dentist,Implants,30,66000
+Dr. Patel,Dentist,Implants,20,44000
+Dr. Smith,Dentist,Ortho,20,70000
+Dr. Lee,Dentist,Ortho,30,105000
+Dr. Patel,Dentist,Ortho,10,35000
