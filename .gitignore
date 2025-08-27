@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Local backups
+DAPLINK-db/backend/backups/
+DAPLINK-db/uploads/
+
+# Env
+.env

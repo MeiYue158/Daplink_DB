@@ -1,3 +1,10 @@
+require('dotenv').config({ path: require('path').resolve(process.cwd(), '.env') });
+
+console.log('[storage] mode =', process.env.STORAGE_MODE,
+            'bucket =', process.env.S3_BUCKET,
+            'region =', process.env.AWS_REGION);
+
+
 require('dotenv').config();
 const fs = require('fs');
 const express = require('express');

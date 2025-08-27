@@ -4,12 +4,12 @@ const path = require('path');
 const fs = require('fs');
 const multer = require('multer');
 const db = require('../db');
+const StorageService = require('../services/StorageService');
 
 const router = express.Router();
 
-// 确保 uploads 目录存在
-const uploadDir = process.env.UPLOAD_DIR || path.join(__dirname, '..', '..', 'uploads');
-fs.mkdirSync(uploadDir, { recursive: true });
+// 初始化 StorageService
+const storageService = new StorageService();
 
 // 文件类型验证
 const allowedFileTypes = {
@@ -26,16 +26,8 @@ const fileFilter = (req, file, cb) => {
   cb(null, true);
 };
 
-// 磁盘存储配置
-const storage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, uploadDir),
-  filename: (req, file, cb) => {
-    const unique = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    const ext = path.extname(file.originalname || '');
-    const category = req.body.category || 'unknown';
-    cb(null, `${category}_${unique}${ext}`);
-  }
-});
+// 内存存储配置（用于SHA256计算）
+const storage = multer.memoryStorage();
 
 const upload = multer({ 
   storage,
@@ -175,11 +167,22 @@ router.post('/upload', upload, async (req, res) => {
       );
     }
     
-    // 存储文件信息到数据库
+    // 计算SHA256哈希值
+    const sha256Hex = storageService.calculateSHA256(file.buffer);
+    
+    // 生成存储路径
+    const storageKey = storageService.generateStorageKey(category, file.originalname);
+    
+    // 使用StorageService保存文件
+    //await storageService.saveFile(file.buffer, storageKey);
+    await storageService.saveFile(file.buffer, storageKey, file.mimetype);
+
+    
+    // 存储文件信息到数据库（包含SHA256）
     const insertResult = await db.query(
       `INSERT INTO user_file (owner_id, category, original_name, mime_type, 
-                              size_bytes, storage_key, status)
-       VALUES ($1, $2, $3, $4, $5, $6, 'active')
+                              size_bytes, storage_key, sha256_hex, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'active')
        RETURNING id, uploaded_at`,
       [
         owner_id,
@@ -187,7 +190,8 @@ router.post('/upload', upload, async (req, res) => {
         file.originalname,
         file.mimetype,
         file.size,
-        `uploads/${file.filename}`
+        storageKey,
+        sha256Hex
       ]
     );
     
@@ -203,7 +207,8 @@ router.post('/upload', upload, async (req, res) => {
       category,
       original_name: file.originalname,
       size: file.size,
-      storage_path: `uploads/${file.filename}`
+      storage_path: storageKey,
+      sha256: sha256Hex
     });
     
     res.status(201).json({
@@ -214,7 +219,8 @@ router.post('/upload', upload, async (req, res) => {
       original_name: file.originalname,
       mime_type: file.mimetype,
       size_bytes: file.size,
-      storage_key: `uploads/${file.filename}`,
+      storage_key: storageKey,
+      sha256_hex: sha256Hex,
       uploaded_at: fileRecord.uploaded_at,
       message: 'File uploaded successfully'
     });

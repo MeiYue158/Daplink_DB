@@ -38,6 +38,7 @@ CREATE TABLE user_file (
   mime_type TEXT NOT NULL,
   size_bytes BIGINT NOT NULL,
   storage_key TEXT NOT NULL,
+  sha256_hex TEXT,
   uploaded_at TIMESTAMPTZ DEFAULT now(),
   status TEXT NOT NULL DEFAULT 'active',
   deleted_at TIMESTAMPTZ
